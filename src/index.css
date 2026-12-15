@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;700;900&display=swap');
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Inter", sans-serif;
+  --color-obsidian: #050505;
+  --color-midnight: #0a0a0a;
+  --color-electric: #8B5CF6;
+  --color-cyan-glow: #06B6D4;
+  --color-blue-50: #fafafa;
+  --color-blue-100: #f5f5f5;
+  --color-blue-200: #e5e5e5;
+  --color-blue-300: #d4d4d4;
+  --color-blue-400: #a3a3a3;
+  --color-blue-500: #171717;
+  --color-blue-600: #525252;
+  --color-blue-700: #404040;
+  --color-blue-800: #262626;
+  --color-blue-900: #171717;
+  --color-blue-950: #0a0a0a;
+
+  --animate-aurora: aurora 60s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes aurora {
+    from { background-position: 50% 50%, 50% 50%; }
+    to { background-position: 350% 50%, 350% 50%; }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Skillora brand palette: #132c28 primary ink, #357b70 secondary teal-green, #c9e8ec/#f4f6f3 ice */
+:root {
+  --skillora-primary: #132c28;
+  --skillora-secondary: #357b70;
+  --skillora-ice: #f4f6f3;
+  --skillora-lime: #70bf4c;
+  --skillora-background: #ffffff;
+}
+
+[class~="text-red-500"],
+[class~="text-red-600"],
+[class~="text-blue-500"],
+[class~="text-blue-600"],
+[class~="text-green-500"],
+[class~="text-green-600"],
+[class~="text-green-700"],
+[class~="text-purple-500"],
+[class~="text-emerald-500"],
+[class~="text-emerald-600"],
+[class~="text-cyan-500"],
+[class~="text-violet-500"],
+[class~="text-orange-500"],
+[class~="text-amber-500"],
+[class~="text-pink-500"] {
+  color: var(--skillora-secondary) !important;
+}
+
+[class~="bg-red-50"],
+[class~="bg-blue-50"],
+[class~="bg-green-50"],
+[class~="bg-green-100"],
+[class~="bg-yellow-50"],
+[class~="bg-yellow-100"],
+[class~="bg-emerald-50"],
+[class~="bg-emerald-100"] {
+  background-color: #e6f4f6 !important;
+  color: var(--skillora-primary) !important;
+}
+
+[class~="bg-blue-500"],
+[class~="bg-blue-600"],
+[class~="bg-green-500"],
+[class~="bg-green-600"],
+[class~="bg-emerald-500"],
+[class~="bg-emerald-600"],
+[class~="bg-purple-500"],
+[class~="bg-violet-500"] {
+  background-color: var(--skillora-secondary) !important;
+  color: #ffffff !important;
+}
+
+[class~="bg-[#050505]"],
+[class~="bg-[#121212]"],
+[class~="bg-black"],
+[class~="bg-[#132c28]"] {
+  background-color: var(--skillora-primary) !important;
+}
+
+[class~="text-[#050505]"],
+[class~="text-[#121212]"],
+[class~="text-[#132c28]"],
+[class~="text-black"] {
+  color: var(--skillora-primary) !important;
+}
+
+[class~="border-[#050505]"],
+[class~="border-[#121212]"],
+[class~="border-[#132c28]"],
+[class~="border-black"] {
+  border-color: var(--skillora-primary) !important;
+}
+
+[class~="bg-[#f5df52]"],
+[class~="bg-[#FFDF00]"],
+[class~="bg-yellow-400"],
+[class~="bg-yellow-500"] {
+  background-color: var(--skillora-secondary) !important;
+  color: #ffffff !important;
+}
+
+/* Keep accent yellow text readable on both light and dark surfaces */
+[class~="text-[#f5df52]"],
+[class~="text-[#FFDF00]"],
+[class~="text-yellow-500"],
+[class~="text-yellow-600"],
+[class~="text-yellow-700"] {
+  color: var(--skillora-secondary) !important;
+}
+
+[class~="bg-black"][class~="text-[#FFDF00]"],
+[class~="bg-black"][class~="text-[#f5df52]"],
+[class~="bg-[#121212]"][class~="text-[#f5df52]"],
+[class~="bg-[#121212]"][class~="text-[#FFDF00]"],
+[class~="bg-[#050505]"][class~="text-[#FFDF00]"],
+[class~="bg-[#132c28]"][class~="text-[#FFDF00]"],
+[class~="bg-black"] [class~="text-[#FFDF00]"],
+[class~="bg-black"] [class~="text-[#f5df52]"] {
+  color: #ffffff !important;
+}
+
+:root {
+  --bg: #FFFFFF;
+  --text: #132c28;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #FFFFFF;
+    --text: #132c28;
+  }
+}
+
+html.dark {
+  --bg: #FFFFFF;
+  --text: #132c28;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background: #000;
+  color: #fff;
+}
+
+.dark ::selection {
+  background: #fff;
+  color: #000;
+}
+
+/* Lenis setup */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
