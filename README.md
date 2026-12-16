@@ -75,14 +75,22 @@ Challenge file uploads use the separate `upload-server` UploadThing integration 
 
 ## Deploying Online
 
-The application is split across Vercel (frontend) and Render (FastAPI API, UploadThing service, and PostgreSQL). No application API calls should point to `localhost` in the deployed frontend.
+### Single Vercel project with Services
 
-1. In Vercel, import the repository and set the project root directory to `skillora-frontend`. Use `npm run build` and `dist` as the output directory.
+The root `vercel.json` configures the Vite frontend, FastAPI API, and UploadThing Express service as Vercel Services. Deploy the repository from its root; `/api/uploadthing` routes to the upload service, other `/api` paths route to the API, and all remaining paths route to the frontend. The frontend defaults API and upload requests to these same-origin paths, so `VITE_API_BASE_URL` and `VITE_UPLOADTHING_API_URL` are optional for this setup.
+
+Set `VITE_CLERK_PUBLISHABLE_KEY` for the frontend and configure the required production secrets and database variables for the backend and upload services in Vercel. Keep server secrets out of `VITE_*` variables.
+
+### Alternative: Vercel frontend with Render services
+
+For a separate frontend project on Vercel and backend services on Render, set the Vercel project root directory to the repository root and configure:
+
+1. In Vercel, import the repository and use the repository root as the project root directory. Use `npm run build` and `dist` as the output directory.
 2. Set these Vercel environment variables:
    - `VITE_CLERK_PUBLISHABLE_KEY`: your Clerk **production** publishable key.
    - `VITE_API_BASE_URL`: the public URL of the Render `skillora-api` service.
    - `VITE_UPLOADTHING_API_URL`: the Render `skillora-upload` URL followed by `/api/uploadthing`.
-3. In Render, create a Blueprint using `skillora-frontend/render.yaml`. Set `CORS_ORIGINS` on both services to the exact Vercel site origin (for example, `https://your-site.vercel.app`).
+3. In Render, create a Blueprint using `render.yaml`. Set `CORS_ORIGINS` on both services to the exact Vercel site origin (for example, `https://your-site.vercel.app`).
 4. Add `UPLOADTHING_SECRET` and `UPLOADTHING_APP_ID` to the Render `skillora-upload` service. Set `PAYSTACK_SECRET_KEY` and `PAYSTACK_CALLBACK_URL` on `skillora-api`; the callback must be the exact HTTPS frontend URL ending in `/payment/return`. Configure the Paystack webhook to call `https://<skillora-api-host>/api/webhook/paystack` and use the same server-side secret. `PAYMENTS_ENABLED` defaults to `false`; only enable it after testing Paystack end-to-end and replacing employer placeholder contact data. Keep the Paystack secret in Render, not in Vercel or source control.
 5. Set `CLERK_ISSUER`, `CLERK_JWKS_URL`, and `CLERK_AUTHORIZED_PARTIES` on both Render services. Use the exact issuer and JWKS URL from your Clerk instance, and include the production Vercel origin in authorized parties.
 6. Create the least-privilege PostgreSQL runtime role before starting the API:

@@ -7,9 +7,9 @@
 import { generateUploadButton, generateUploadDropzone } from "@uploadthing/react";
 const uploadthingUrl = import.meta.env.VITE_UPLOADTHING_API_URL?.trim();
 
-if (import.meta.env.PROD && !uploadthingUrl) {
-  throw new Error("VITE_UPLOADTHING_API_URL must be configured for production.");
-}
+const uploadthingApiUrl =
+  uploadthingUrl ||
+  (import.meta.env.PROD ? "/api/uploadthing" : "http://localhost:3001/api/uploadthing");
 
 // Match the challengeAttachment router exposed by upload-server.
 export type OurFileRouter = {
@@ -20,9 +20,9 @@ export type OurFileRouter = {
 };
 
 export const UploadButton = generateUploadButton({
-  url: uploadthingUrl || "http://localhost:3001/api/uploadthing",
+  url: uploadthingApiUrl,
 });
 
 export const UploadDropzone = generateUploadDropzone({
-  url: uploadthingUrl || "http://localhost:3001/api/uploadthing",
+  url: uploadthingApiUrl,
 });
